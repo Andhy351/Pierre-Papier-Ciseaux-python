@@ -1,0 +1,84 @@
+import random
+
+# inventaire des items du jeu
+objets = ["pierre", "papier", "ciseaux"]
+
+# scores
+joueur_score = 0
+bot_score = 0
+
+# statistiques
+parties = 0
+victoires = 0
+defaites = 0
+egalites = 0
+
+# définir une fonction pour afficher le score
+def score(joueur_score, bot_score):
+    print("Score :\nJoueur : %s\n Bot : %s" %(joueur_score, bot_score))
+
+gagner = False
+
+print("Le premier à 5 victoires gagne !")
+
+while gagner == False:
+    # choix du bot
+    bot = random.choice(objets)
+
+    # choix du joueur
+    joueur = input("Votre choix :\n1-Pierre\n2-Papier\n3-Ciseaux\n")
+
+    # issue de la partie
+    if joueur == "pierre" and bot == "pierre":
+        print("Vous : pierre\n Bot : pierre\n Match nul")
+        score(joueur_score, bot_score)
+    elif joueur == "pierre" and bot == "papier":
+        print("Vous : pierre\n Bot : papier\n Vous avez perdu !")
+        bot_score += 1
+        score(joueur_score, bot_score)
+    elif joueur == "pierre" and bot == "ciseaux":
+        print("Vous : pierre\n Bot : ciseaux\n Vous avez gagné !")
+        joueur_score += 1
+        score(joueur_score, bot_score)
+    elif joueur == "papier" and bot == "pierre":
+        print("Vous : papier\n Bot : pierre\n Vous avez gagné !")
+        joueur_score += 1
+        score(joueur_score, bot_score)
+    elif joueur == "papier" and bot == "papier":
+        print("Vous : papier\n Bot : papier\n Match nul !")
+        score(joueur_score, bot_score)
+    elif joueur == "papier" and bot == "ciseaux":
+        print("Vous : papier\n Bot : ciseaux\n Vous avez perdu !")
+        bot_score += 1
+        score(joueur_score, bot_score)
+    elif joueur == "ciseaux" and bot == "pierre":
+        print("Vous : ciseaux\n Bot : pierre\n Vous avez perdu !")
+        bot_score += 1
+        score(joueur_score, bot_score)
+    elif joueur == "ciseaux" and bot == "papier":
+        print("Vous : ciseaux\n Bot : papier\n Vous avez gagné !")
+        joueur_score += 1
+        score(joueur_score, bot_score)
+    elif joueur == "ciseaux" and bot == "ciseaux":
+        print("Vous : ciseaux\n Bot : ciseaux\n Match nul !")
+        score(joueur_score, bot_score)
+    
+    if joueur_score == 5:
+        print("Vous avez remporté la partie !")
+        victoires += 1
+        gagner = True
+    elif bot_score == 5:
+        print("Vous avez perdu la partie !")
+        defaites += 1
+        gagner = True
+    
+    if gagner == True: 
+        parties += 1   
+        print("Parties jouées : %s\nVictoires : %s\nDéfaites : %s" %(parties, victoires, defaites))
+        reponse =input("Une nouvelle partie ? (Oui/Non)")
+        if reponse == "Oui":
+            joueur_score = 0
+            bot_score = 0
+            gagner = False
+        else:
+            break 
